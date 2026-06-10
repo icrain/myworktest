@@ -1,0 +1,73 @@
+
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "STM32 Debug (CMSIS-DAP)",
+            "cwd": "${workspaceFolder}",
+            // 【关键】确保 .elf 路径正确
+            "executable": "${workspaceFolder}/build/Debug/VS_STCUBE.elf", 
+            "request": "launch",
+            "type": "cortex-debug",
+            "servertype": "openocd",
+            "device": "STM32F429IGT6",
+            "interface": "swd",
+            "runToMain": true,
+            
+            // 【关键】使用 cmsis-dap.cfg 作为接口配置
+            "configFiles": [
+                "interface/cmsis-dap.cfg",
+                "target/stm32f4x.cfg"
+            ],
+            
+            // 【可选】如果提示找不到 openocd，请在这里指定 openocd.exe 的完整路径
+             "serverpath": "D:/tools/xpack-openocd-0.12.0-7/bin/openocd.exe"
+        }
+    ]
+}
+
+// {
+//     "version": "0.2.0",
+//     "configurations": [
+//         {
+//             "name": "STM32 Debug (ST-Link)",
+//             "cwd": "${workspaceFolder}",
+//             // 【关键】修改这里为你实际生成的 .elf 文件路径
+//             "executable": "${workspaceFolder}/build/Debug/VS_STCUBE.elf", 
+//             "request": "launch",
+//             "type": "cortex-debug",
+//             "servertype": "stlink",
+//             // 【关键】修改为你的具体芯片型号，例如 STM32F407VG, STM32H743VI 等
+//             "device": "STM32F429IGT6", 
+//             "interface": "swd",
+//             "runToMain": true, // 调试启动后自动停在 main 函数
+//             "preLaunchTask": null // 如果希望每次调试前自动编译，可改为 "Build"
+//             "serverpath": "D:/Program Files/STMicroelectronics/STM32Cube/STM32CubeProgrammer/bin/ST-LINK_gdbserver.exe" 
+//         }
+//     ]
+// }
+
+/*
+{
+    // 使用 IntelliSense 了解相关属性。 
+    // 悬停以查看现有属性的描述。
+    // 欲了解更多信息，请访问: https://go.microsoft.com/fwlink/?linkid=830387
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "type": "stlinkgdbtarget",
+            "request": "launch",
+            "name": "STM32Cube: Launch ST-Link GDB Server",
+            "origin": "snippet",
+            "cwd": "${workspaceFolder}",
+            "preBuild": "${command:st-stm32-ide-debug-launch.build}",
+            "runEntry": "main",
+            "imagesAndSymbols": [
+                {
+                    "imageFileName": "${command:st-stm32-ide-debug-launch.get-projects-binary-from-context1}"
+                }
+            ]
+        }
+    ]
+}
+    */

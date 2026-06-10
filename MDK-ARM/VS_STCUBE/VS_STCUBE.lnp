@@ -1,0 +1,23 @@
+--cpu=Cortex-M4.fp.sp
+"vs_stcube\startup_stm32f429xx.o"
+"vs_stcube\main.o"
+"vs_stcube\stm32f4xx_it.o"
+"vs_stcube\stm32f4xx_hal_msp.o"
+"vs_stcube\stm32f4xx_hal_rcc.o"
+"vs_stcube\stm32f4xx_hal_rcc_ex.o"
+"vs_stcube\stm32f4xx_hal_flash.o"
+"vs_stcube\stm32f4xx_hal_flash_ex.o"
+"vs_stcube\stm32f4xx_hal_flash_ramfunc.o"
+"vs_stcube\stm32f4xx_hal_gpio.o"
+"vs_stcube\stm32f4xx_hal_dma_ex.o"
+"vs_stcube\stm32f4xx_hal_dma.o"
+"vs_stcube\stm32f4xx_hal_pwr.o"
+"vs_stcube\stm32f4xx_hal_pwr_ex.o"
+"vs_stcube\stm32f4xx_hal_cortex.o"
+"vs_stcube\stm32f4xx_hal.o"
+"vs_stcube\stm32f4xx_hal_exti.o"
+"vs_stcube\system_stm32f4xx.o"
+--strict --scatter "VS_STCUBE\VS_STCUBE.sct"
+--summary_stderr --info summarysizes --map --load_addr_map_info --xref --callgraph --symbols
+--info sizes --info totals --info unused --info veneers
+--list "VS_STCUBE.map" -o VS_STCUBE\VS_STCUBE.axf
